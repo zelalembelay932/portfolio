@@ -8,7 +8,7 @@ const NAV_LINKS = [
   { label: "Projects", id: "projects" },
   { label: "Services", id: "services" },
   { label: "Education", id: "education" },
-  { label: "Blog", id: "blog" },
+  // { label: "Blog", id: "blog" },
   { label: "Contact", id: "contact" },
 ];
 
@@ -86,6 +86,9 @@ export function Navigation() {
               Hire Me <ExternalLink className="w-3.5 h-3.5" />
             </button>
             <button
+              type="button"
+              aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={mobileOpen}
               onClick={() => setMobileOpen(!mobileOpen)}
               className="lg:hidden p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
             >
@@ -103,6 +106,8 @@ export function Navigation() {
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
             className="fixed top-16 left-0 right-0 z-40 lg:hidden bg-background/95 backdrop-blur-xl border-b border-border/50"
+            role="navigation"
+            aria-label="Mobile navigation"
           >
             <div className="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1">
               {NAV_LINKS.map((l) => (

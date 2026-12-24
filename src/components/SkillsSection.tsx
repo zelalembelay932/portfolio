@@ -101,14 +101,14 @@ export function SkillsSection() {
         </div>
 
         {/* All skills cloud */}
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={fiu} transition={{ duration: 0.5, delay: 0.4 }} className="mt-12">
+        {/* <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={fiu} transition={{ duration: 0.5, delay: 0.4 }} className="mt-12">
           <p className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-4">All Technologies</p>
           <div className="flex flex-wrap gap-2">
             {SKILL_GROUPS.flatMap(g => g.skills.map(s => s.name)).map(t => (
               <span key={t} className="px-3 py-1.5 text-xs font-mono rounded-lg border border-border/50 bg-secondary/50 text-muted-foreground hover:text-foreground hover:border-primary/30 transition-all duration-200 cursor-default">{t}</span>
             ))}
           </div>
-        </motion.div>
+        </motion.div> */}
       </div>
     </section>
   );

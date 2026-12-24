@@ -5,8 +5,8 @@ import { SiUpwork, SiWordpress, SiWhatsapp } from "react-icons/si";
 import { PERSONAL, PROFILE_IMAGE, STATS } from "@/lib/data";
 
 const ROLE_COLORS: Record<string, string> = {
+  "AI-Powered Full-Stack Developer": "oklch(0.68 0.22 270)",
   "WordPress Developer": "oklch(0.70 0.18 195)",
-  "Full-Stack Developer": "oklch(0.68 0.22 270)",
   "Web Developer": "oklch(0.68 0.20 160)",
   "Database & Systems Developer": "oklch(0.72 0.20 45)",
 };
@@ -75,15 +75,15 @@ export function HeroSection() {
               Available for new projects
             </motion.div>
 
-            {/* Name */}
+            {/* Primary headline */}
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.6 }}
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-2"
+              className="text-3xl sm:text-4xl lg:text-4xl xl:text-5xl font-bold leading-[1.1] tracking-tight mb-2"
               style={{ fontFamily: "'Space Grotesk', sans-serif" }}
             >
-              <span className="text-foreground">Hi, I'm</span>
+              <span className="text-foreground">AI-Powered Full-Stack</span>
               <span
                 className="block mt-1"
                 style={{
@@ -94,7 +94,7 @@ export function HeroSection() {
                   backgroundClip: "text",
                 }}
               >
-                Zelalem Belay
+                Application Developer
               </span>
             </motion.h1>
 
@@ -229,14 +229,14 @@ export function HeroSection() {
                 <div className="w-full h-full rounded-full overflow-hidden border-4 border-background">
                   <img
                     src={PROFILE_IMAGE}
-                    alt="Zelalem Belay — WordPress & Full-Stack Developer"
+                    alt="Zelalem Belay — AI-Powered Full-Stack Application Developer and WordPress Developer"
                     className="w-full h-full object-cover object-top"
                   />
                 </div>
               </div>
 
               {/* Floating badges */}
-              <motion.div
+              {/* <motion.div
                 initial={{ opacity: 0, scale: 0 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.9, duration: 0.4 }}
@@ -245,8 +245,8 @@ export function HeroSection() {
               >
                 <SiWordpress className="w-3.5 h-3.5" />
                 WordPress Expert
-              </motion.div>
-              <motion.div
+              </motion.div> */}
+              {/* <motion.div
                 initial={{ opacity: 0, scale: 0 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 1.1, duration: 0.4 }}
@@ -257,7 +257,7 @@ export function HeroSection() {
                 }}
               >
                 🐍 Python Flask Dev
-              </motion.div>
+              </motion.div> */}
 
               {/*  <motion.div
                 initial={{ opacity: 0, scale: 0 }}

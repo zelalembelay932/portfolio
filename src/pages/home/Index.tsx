@@ -6,7 +6,7 @@ import { ProjectsSection } from "@/components/ProjectsSection";
 import { ServicesSection } from "@/components/ServicesSection";
 import { EducationSection } from "@/components/EducationSection";
 import { TrustSection } from "@/components/TrustSection";
-import { BlogSection } from "@/components/BlogSection";
+// import { BlogSection } from "@/components/BlogSection";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 
@@ -22,7 +22,7 @@ export default function Index() {
         <ServicesSection />
         <EducationSection />
         <TrustSection />
-        <BlogSection />
+        {/* <BlogSection /> */}
         <ContactSection />
       </main>
       <Footer />

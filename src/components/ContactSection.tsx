@@ -3,26 +3,41 @@ import { motion } from "framer-motion";
 import { PERSONAL, PROFILE_IMAGE } from "@/lib/data";
 import { Mail, Phone, MapPin, Send, Github, Linkedin, CheckCircle2, AlertCircle } from "lucide-react";
 import { SiUpwork, SiWhatsapp, SiTelegram } from "react-icons/si";
+import { sendContactEmail } from "@/lib/contactEmail";
 
 const fiu = { hidden: { opacity: 0, y: 28 }, visible: { opacity: 1, y: 0 } };
 type Status = "idle" | "success" | "error";
 
 export function ContactSection() {
-  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "", website: "" });
   const [status, setStatus] = useState<Status>("idle");
   const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setForm(p => ({ ...p, [e.target.name]: e.target.value }));
+    setStatus("idle");
+    setErrorMessage("");
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    await new Promise(r => setTimeout(r, 1500));
-    setLoading(false);
-    setStatus("success");
-    setForm({ name: "", email: "", subject: "", message: "" });
-    setTimeout(() => setStatus("idle"), 5000);
+    setStatus("idle");
+    setErrorMessage("");
+    try {
+      await sendContactEmail(form);
+      setStatus("success");
+      setForm({ name: "", email: "", subject: "", message: "", website: "" });
+      setTimeout(() => setStatus("idle"), 5000);
+    } catch (error) {
+      setStatus("error");
+      setErrorMessage(error instanceof Error
+        ? error.message
+        : "Your message could not be sent. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -256,12 +271,14 @@ export function ContactSection() {
                   },
                 ].map((f) => (
                   <div key={f.name}>
-                    <label className="block text-xs font-medium text-muted-foreground mb-2">
+                    <label htmlFor={f.name} className="block text-xs font-medium text-muted-foreground mb-2">
                       {f.label} <span className="text-primary">*</span>
                     </label>
                     <input
                       type={f.type}
                       name={f.name}
+                      id={f.name}
+                      maxLength={f.name === "name" ? 120 : 254}
                       value={(form as Record<string, string>)[f.name]}
                       onChange={handleChange}
                       required
@@ -271,12 +288,28 @@ export function ContactSection() {
                   </div>
                 ))}
               </div>
+              <div
+                aria-hidden="true"
+                className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
+              >
+                <label htmlFor="website">Leave this field empty</label>
+                <input
+                  type="text"
+                  name="website"
+                  id="website"
+                  value={form.website}
+                  onChange={handleChange}
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
               <div>
-                <label className="block text-xs font-medium text-muted-foreground mb-2">
+                <label htmlFor="subject" className="block text-xs font-medium text-muted-foreground mb-2">
                   Subject <span className="text-primary">*</span>
                 </label>
                 <select
                   name="subject"
+                  id="subject"
                   value={form.subject}
                   onChange={handleChange}
                   required
@@ -295,11 +328,13 @@ export function ContactSection() {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-muted-foreground mb-2">
+                <label htmlFor="message" className="block text-xs font-medium text-muted-foreground mb-2">
                   Message <span className="text-primary">*</span>
                 </label>
                 <textarea
                   name="message"
+                  id="message"
+                  maxLength={5000}
                   value={form.message}
                   onChange={handleChange}
                   required
@@ -313,9 +348,10 @@ export function ContactSection() {
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   className="flex items-center gap-3 px-4 py-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm"
+                  role="status"
+                  aria-live="polite"
                 >
-                  <CheckCircle2 className="w-4 h-4 shrink-0" /> Message sent!
-                  I'll get back to you within 24 hours.
+                  <CheckCircle2 className="w-4 h-4 shrink-0" /> Your message was accepted for delivery. I'll get back to you soon.
                 </motion.div>
               )}
               {status === "error" && (
@@ -323,9 +359,16 @@ export function ContactSection() {
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   className="flex items-center gap-3 px-4 py-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-sm"
+                  role="alert"
                 >
-                  <AlertCircle className="w-4 h-4 shrink-0" /> Something went
-                  wrong. Please email me directly.
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>
+                    {errorMessage}{" "}
+                    <a className="underline" href={`mailto:${PERSONAL.email}`}>
+                      Email me directly
+                    </a>
+                    .
+                  </span>
                 </motion.div>
               )}
               <button
@@ -345,6 +388,9 @@ export function ContactSection() {
                   </>
                 )}
               </button>
+              <p className="text-xs text-muted-foreground text-center">
+                Your contact details and message are sent via Supabase and Resend to deliver your inquiry.
+              </p>
             </form>
           </motion.div>
         </div>

@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
 import { SERVICES } from "@/lib/data";
-import { Globe, ShoppingCart, Building2, Code2, ClipboardList, Database, Layout, Wrench, LayoutDashboard, Scan } from "lucide-react";
+import { Globe, ShoppingCart, Building2, Code2, ClipboardList, Database, Layout, Wrench, LayoutDashboard, Scan, BrainCircuit } from "lucide-react";
 
-const ICONS: Record<string, React.ElementType> = { Globe, ShoppingCart, Building2, Code2, ClipboardList, ScanFace: Scan, Database, Layout, Wrench, LayoutDashboard };
+const ICONS: Record<string, React.ElementType> = { Globe, ShoppingCart, Building2, Code2, ClipboardList, ScanFace: Scan, Database, Layout, Wrench, LayoutDashboard, BrainCircuit };
 const CM: Record<string, string> = {
   cyan: "oklch(0.70 0.18 195)", purple: "oklch(0.68 0.22 270)", blue: "oklch(0.68 0.18 230)",
   emerald: "oklch(0.68 0.20 160)", amber: "oklch(0.72 0.20 45)", pink: "oklch(0.72 0.20 330)",
@@ -47,6 +47,23 @@ export function ServicesSection() {
                 </div>
                 <h3 className="text-sm font-semibold text-foreground mb-2 leading-snug">{s.title}</h3>
                 <p className="text-xs text-muted-foreground leading-relaxed">{s.desc}</p>
+                {"capabilities" in s && (
+                  <details className="mt-4">
+                    <summary className="cursor-pointer text-xs font-medium text-primary">Services included</summary>
+                    <div className="pt-3">
+                      <ul className="space-y-2 text-xs text-muted-foreground leading-relaxed list-disc pl-4">
+                        {s.capabilities.map((capability) => <li key={capability}>{capability}</li>)}
+                      </ul>
+                      <div className="flex flex-wrap gap-1.5 mt-4">
+                        {s.technologies.map((technology) => (
+                          <span key={technology} className="rounded-full border border-border/60 px-2 py-1 text-[10px] text-muted-foreground">
+                            {technology}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </details>
+                )}
                 <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" style={{ boxShadow: `inset 0 0 40px ${c}08` }} />
               </motion.div>
             );
