@@ -8,6 +8,9 @@ const fiu = {
   visible: { opacity: 1, y: 0 },
 };
 
+const SPECIALTY_TEXT_CLASS =
+  "font-semibold text-foreground";
+
 const HIGHLIGHTS = [
   { icon: SiWordpress, title: "WordPress Specialist", desc: "Custom themes, WooCommerce stores, and plugin development for real business clients.", color: "oklch(0.70 0.18 195)" },
   { icon: Code2, title: "Full-Stack Systems", desc: "AI-powered Node.js applications, Python Flask systems, REST APIs, and database-driven tools.", color: "oklch(0.68 0.22 270)" },
@@ -146,44 +149,29 @@ export function AboutSection() {
               className="space-y-4 text-muted-foreground leading-relaxed mb-8"
             >
               <p>
-                I'm <strong className="text-foreground">Zelalem Belay</strong>,
-                an AI-Powered Full-Stack Application Developer and WordPress
-                Developer passionate about building modern, intelligent, and
-                user-focused web applications.
+                I'm <strong className="font-semibold text-foreground">Zelalem Belay</strong>,
+                an <strong className={SPECIALTY_TEXT_CLASS}>AI-Powered Full-Stack Application Developer</strong> and{" "}
+                <strong className={SPECIALTY_TEXT_CLASS}>WordPress Developer</strong> passionate about turning ideas into powerful digital solutions.
               </p>
               <p>
-                I recently completed a six-month AI-Powered Full-Stack
-                Application Development program at Evangadi Tech Bootcamp. My
-                experience includes React, JavaScript, Node.js, Express.js,
-                MySQL, REST API development, and Google Gemini API integration.
-                I've worked on full-stack applications involving
-                authentication, semantic search, and Retrieval-Augmented
-                Generation (RAG).
+                I help businesses and individuals build modern websites, intelligent web applications, and custom software that solve real-world problems. From developing AI-powered platforms to creating professional business websites, I combine technical skills, creative thinking, and practical problem-solving to deliver meaningful results.
               </p>
               <p>
-                Alongside full-stack development, I specialize in{" "}
-                <strong className="text-foreground">
-                  WordPress website development
-                </strong>
-                , particularly using Elementor, plugins, custom HTML, CSS, and
-                JavaScript. My work spans corporate platforms, e-commerce
-                stores, and business portfolios, as well as web applications
-                built with Python Flask, MySQL, and Bootstrap. I've delivered
-                projects for clients including a biotech company, a fashion
-                brand, a martial arts club, and a college-level system.
+                <strong className={SPECIALTY_TEXT_CLASS}>AI-Powered Application Development:</strong>{" "}
+                I build modern full-stack applications using React, JavaScript, Node.js, Express.js, and MySQL. I also integrate AI technologies such as Google Gemini, conversational AI, semantic search, and Retrieval-Augmented Generation (RAG) to create smarter applications that go beyond traditional web development.
               </p>
               <p>
-                Beyond websites, I build data-driven backend systems, complaint
-                management tools, and AI-powered attendance solutions. I care
-                about <strong className="text-primary">clean code</strong>,{" "}
-                <strong className="text-primary">reliable delivery</strong>, and
-                projects that perform in the real world not just in demos.
+                <strong className={SPECIALTY_TEXT_CLASS}>WordPress Website Development:</strong>{" "}
+                I design and develop professional, responsive WordPress websites using Elementor, custom HTML, CSS, JavaScript, and essential plugins. Whether you need a corporate website, e-commerce store, business portfolio, or a customized WordPress solution, I focus on creating websites that look professional and work effectively.
               </p>
               <p>
-                I'm currently open to freelance projects, long-term
-                partnerships, and technical collaborations where I can
-                contribute meaningful engineering work and grow alongside the
-                team.
+                My experience also includes Python Flask applications, database-driven management systems, API integrations, and custom business solutions. My project work spans biotechnology, fashion, business platforms, and educational systems.
+              </p>
+              <p>
+                I believe great development is more than writing code. It's about understanding your goals, choosing the right technology, and delivering reliable solutions that create real value.
+              </p>
+              <p className="font-medium text-foreground">
+                Have an idea or a project in mind? Let's turn it into something meaningful.
               </p>
             </motion.div>
 

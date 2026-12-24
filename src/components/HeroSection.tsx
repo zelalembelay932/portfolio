@@ -314,7 +314,7 @@ export function HeroSection() {
           className="flex gap-8 whitespace-nowrap"
           style={{ animation: "marquee 30s linear infinite" }}
         >
-          {Array(3)
+          {/* {Array(3)
             .fill(null)
             .flatMap((_, ri) =>
               [
@@ -340,7 +340,7 @@ export function HeroSection() {
                   {t}
                 </span>
               )),
-            )}
+            )} */}
         </div>
       </div>
 

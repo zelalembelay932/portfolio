@@ -24,7 +24,7 @@ export const PERSONAL = {
 
 export const STATS = [
   { value: "5+", label: "Projects Delivered" },
-  { value: "3+", label: "WordPress Sites Live" },
+  { value: "5+", label: "WordPress Sites Live" },
   { value: "2+", label: "Systems Built" },
   { value: "4", label: "Tech Stacks" },
 ];
@@ -95,11 +95,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: "RAG", level: 92 },
       { name: "Vector Embeddings", level: 90 },
       { name: "Semantic Search", level: 94 },
-      { name: "Cosine Similarity", level: 90 },
-      { name: "PDF Processing", level: 90 },
-      { name: "Face Recognition", level: 82 },
-      { name: "OpenCV", level: 80 },
-      { name: "Attendance Systems", level: 85 },
+      { name: "Cosine Similarity", level: 95 },
+      { name: "Face Recognition", level: 90 },
+      { name: "OpenCV", level: 90 },
+      { name: "Attendance Systems", level: 95 },
     ],
   },
   {
@@ -190,6 +189,7 @@ export const PROJECTS: Project[] = [
       "Brings community Q&A, semantic discovery, AI assistance, and document-grounded answers together in one platform.",
     githubUrl:
       "https://github.com/zelalembelay932/AI-Powered-Fullstack-Application-Development/tree/main/Phase-4/week-3/AI-Powered-Evangadi-Forum",
+    liveUrl: "https://aipoweredevangadiforum.zelalem.tech/",
   },
   {
     id: 9,
@@ -224,6 +224,7 @@ export const PROJECTS: Project[] = [
       "Provides a Gemini-powered conversation experience with saved history, recent context, and token usage tracking.",
     githubUrl:
       "https://github.com/zelalembelay932/AI-Powered-Fullstack-Application-Development/tree/main/Phase-4/week-2/chatgpt-clone",
+    liveUrl: "https://chat.zelalem.tech/",
   },
   {
     id: 10,
@@ -691,6 +692,15 @@ export const EDUCATION_CERTIFICATES: EducationCertificate[] = [
     credentialUrl: "",
     summary:
       "Completed a six-month professional training program focused on modern full-stack application development, frontend development, backend engineering, database management, API integration, and AI-powered application development.",
+    skills: [
+      "Full-Stack Application Development",
+      "Node.js and Express.js Backend Development",
+      "MySQL and Relational Database Management",
+      "Google Gemini API Integration",
+      "AI-Powered Application Development",
+      "Retrieval-Augmented Generation (RAG)",
+      "Agile Project Management with Trello",
+    ],
     image: "",
   },
 ];
