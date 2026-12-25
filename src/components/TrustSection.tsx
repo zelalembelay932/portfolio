@@ -6,7 +6,7 @@ const fiu = { hidden: { opacity: 0, y: 28 }, visible: { opacity: 1, y: 0 } };
 const PILLARS = [
   { icon: ShieldCheck, title: "Quality-First Delivery", desc: "Every project is built with clean code, proper structure, and thorough testing before delivery.", color: "oklch(0.70 0.18 195)" },
   { icon: Clock, title: "Reliable & On-Time", desc: "I take deadlines seriously. Projects are planned, communicated, and delivered as agreed.", color: "oklch(0.68 0.22 270)" },
-  { icon: Zap, title: "Real-World Experience", desc: "Live sites, production systems, and GitHub repositories proving practical skills — not just theory.", color: "oklch(0.68 0.20 160)" },
+  { icon: Zap, title: "Real-World Experience", desc: "Live sites, production systems, and GitHub repositories proving practical skills not just theory.", color: "oklch(0.68 0.20 160)" },
   { icon: Users, title: "Client-Centered", desc: "I work to understand your goals first, then build solutions that genuinely serve your needs.", color: "oklch(0.72 0.20 45)" },
 ];
 

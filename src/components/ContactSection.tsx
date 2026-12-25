@@ -271,7 +271,10 @@ export function ContactSection() {
                   },
                 ].map((f) => (
                   <div key={f.name}>
-                    <label htmlFor={f.name} className="block text-xs font-medium text-muted-foreground mb-2">
+                    <label
+                      htmlFor={f.name}
+                      className="block text-xs font-medium text-muted-foreground mb-2"
+                    >
                       {f.label} <span className="text-primary">*</span>
                     </label>
                     <input
@@ -304,7 +307,10 @@ export function ContactSection() {
                 />
               </div>
               <div>
-                <label htmlFor="subject" className="block text-xs font-medium text-muted-foreground mb-2">
+                <label
+                  htmlFor="subject"
+                  className="block text-xs font-medium text-muted-foreground mb-2"
+                >
                   Subject <span className="text-primary">*</span>
                 </label>
                 <select
@@ -318,6 +324,9 @@ export function ContactSection() {
                   <option value="" disabled>
                     Select topic...
                   </option>
+                  <option value="webapp">
+                    AI-Powered Full-Stack Application
+                  </option>
                   <option value="wordpress">WordPress Website</option>
                   <option value="woocommerce">WooCommerce / E-Commerce</option>
                   <option value="webapp">Web Application (Flask)</option>
@@ -328,7 +337,10 @@ export function ContactSection() {
                 </select>
               </div>
               <div>
-                <label htmlFor="message" className="block text-xs font-medium text-muted-foreground mb-2">
+                <label
+                  htmlFor="message"
+                  className="block text-xs font-medium text-muted-foreground mb-2"
+                >
                   Message <span className="text-primary">*</span>
                 </label>
                 <textarea
@@ -351,7 +363,8 @@ export function ContactSection() {
                   role="status"
                   aria-live="polite"
                 >
-                  <CheckCircle2 className="w-4 h-4 shrink-0" /> Your message was accepted for delivery. I'll get back to you soon.
+                  <CheckCircle2 className="w-4 h-4 shrink-0" /> Your message was
+                  accepted for delivery. I'll get back to you soon.
                 </motion.div>
               )}
               {status === "error" && (
@@ -389,7 +402,8 @@ export function ContactSection() {
                 )}
               </button>
               <p className="text-xs text-muted-foreground text-center">
-                Your contact details and message are sent via Supabase and Resend to deliver your inquiry.
+                Your contact details and message are sent via Supabase and
+                Resend to deliver your inquiry.
               </p>
             </form>
           </motion.div>

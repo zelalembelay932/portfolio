@@ -494,7 +494,17 @@ export const PROJECTS: Project[] = [
 ];
 
 // ---- SERVICES ----
-export const SERVICES = [
+export interface Service {
+  id: number;
+  title: string;
+  desc: string;
+  icon: string;
+  color: string;
+  capabilities: string[];
+  technologies: string[];
+}
+
+export const SERVICES: Service[] = [
   {
     id: 1,
     title: "AI-Powered Full-Stack Application Development",
@@ -511,8 +521,8 @@ export const SERVICES = [
       "AI integration using Google Gemini API and other compatible AI APIs.",
       "AI-powered chatbots and conversational applications.",
       "Retrieval-Augmented Generation (RAG).",
-      "Semantic search and AI-powered information retrieval.",
-      "PDF/document processing and AI-based question answering.",
+      "AI-powered information retrieval.",
+      "AI-based question answering.",
       "Secure communication between frontend, backend, and AI providers.",
     ],
     technologies: [
@@ -534,13 +544,35 @@ export const SERVICES = [
     desc: "Custom web-based systems built with Python Flask, MySQL, and Bootstrap for real business processes.",
     icon: "Code2",
     color: "emerald",
+    capabilities: [
+      "Custom web application development using Python and Flask.",
+      "Backend business logic and application workflows.",
+      "MySQL database integration.",
+      "Database-driven CRUD operations.",
+      "Form handling and server-side validation.",
+      "Responsive web interfaces using Bootstrap.",
+      "Custom business and management systems.",
+    ],
+    technologies: ["Python", "Flask", "MySQL", "SQL", "Bootstrap", "HTML5", "CSS3", "JavaScript"],
   },
   {
     id: 3,
     title: "WordPress Website Development",
-    desc: "Custom WordPress websites tailored to your brand — from business portfolios to complex multi-page platforms.",
+    desc: "Custom WordPress websites tailored to your brand from business portfolios to complex multi-page platforms.",
     icon: "Globe",
     color: "cyan",
+    capabilities: [
+      "Custom WordPress website development.",
+      "Professional multi-page business websites.",
+      "Elementor page design and customization.",
+      "WordPress theme customization.",
+      "Plugin installation and configuration.",
+      "Custom HTML, CSS, and JavaScript enhancements.",
+      "Responsive website development.",
+      "Contact forms and functional website sections.",
+      "Website structure and basic on-page SEO setup.",
+    ],
+    technologies: ["WordPress", "Elementor", "PHP", "HTML5", "CSS3", "JavaScript", "WordPress Plugins", "Responsive Design"],
   },
   {
     id: 4,
@@ -548,6 +580,18 @@ export const SERVICES = [
     desc: "Full-featured online stores with product management, payments, cart, and order management.",
     icon: "ShoppingCart",
     color: "purple",
+    capabilities: [
+      "WooCommerce online store setup.",
+      "Product and category management.",
+      "Product variations and attributes.",
+      "Shopping cart and checkout configuration.",
+      "Payment gateway integration.",
+      "Order and customer management.",
+      "Storefront customization.",
+      "Responsive e-commerce design.",
+      "Checkout and payment flow testing.",
+    ],
+    technologies: ["WordPress", "WooCommerce", "Elementor", "PHP", "MySQL", "HTML5", "CSS3", "JavaScript", "Payment Gateway Integration"],
   },
 
   {
@@ -556,6 +600,17 @@ export const SERVICES = [
     desc: "Custom workflow systems for tracking, managing, and resolving complaints or operational tasks.",
     icon: "ClipboardList",
     color: "amber",
+    capabilities: [
+      "Custom complaint submission systems.",
+      "Complaint tracking and status management.",
+      "Database-driven management workflows.",
+      "Administrative management interfaces.",
+      "Record creation, editing, and deletion.",
+      "Search and filtering functionality.",
+      "Data management and reporting.",
+      "Responsive management interfaces.",
+    ],
+    technologies: ["Python", "Flask", "MySQL", "SQL", "Bootstrap", "HTML5", "CSS3", "JavaScript"],
   },
   {
     id: 6,
@@ -563,6 +618,17 @@ export const SERVICES = [
     desc: "AI-powered attendance and access systems using OpenCV and machine learning.",
     icon: "ScanFace",
     color: "pink",
+    capabilities: [
+      "Computer vision application development.",
+      "Webcam-based image capture.",
+      "Face detection and recognition using OpenCV.",
+      "Face enrollment and identity management.",
+      "Automated attendance recording.",
+      "MySQL attendance data storage.",
+      "Attendance history and reporting.",
+      "Web-based administration interface.",
+    ],
+    technologies: ["Python", "OpenCV", "MySQL", "Flask", "Computer Vision", "HTML5", "CSS3", "JavaScript", "Bootstrap"],
   },
   {
     id: 7,
@@ -570,6 +636,18 @@ export const SERVICES = [
     desc: "Proper MySQL schema design, relational modeling, and seamless integration with web applications.",
     icon: "Database",
     color: "teal",
+    capabilities: [
+      "MySQL database design.",
+      "Relational database modeling.",
+      "Table and relationship design.",
+      "Primary and foreign key implementation.",
+      "SQL query development.",
+      "Database integration with Flask applications.",
+      "Database integration with Node.js and Express.",
+      "CRUD operations and data management.",
+      "Database query troubleshooting and optimization where appropriate.",
+    ],
+    technologies: ["MySQL", "SQL", "Python", "Flask", "Node.js", "Express.js", "Relational Database Design"],
   },
   {
     id: 8,
@@ -577,6 +655,18 @@ export const SERVICES = [
     desc: "Pixel-perfect, mobile-first UI/UX with Bootstrap, CSS3, and JavaScript.",
     icon: "Layout",
     color: "violet",
+    capabilities: [
+      "Responsive frontend development.",
+      "Mobile-first interface design.",
+      "Semantic HTML structure.",
+      "CSS layouts using Flexbox and Grid.",
+      "Bootstrap responsive components.",
+      "JavaScript interactive elements.",
+      "React component-based interfaces.",
+      "Cross-device layout testing.",
+      "Consistent typography and visual hierarchy.",
+    ],
+    technologies: ["HTML5", "CSS3", "JavaScript ES6+", "Bootstrap", "React", "Vite"],
   },
   {
     id: 9,
@@ -584,6 +674,18 @@ export const SERVICES = [
     desc: "Ongoing updates, security patches, speed optimization, and feature additions for existing sites.",
     icon: "Wrench",
     color: "slate",
+    capabilities: [
+      "WordPress content updates.",
+      "WordPress theme and plugin updates.",
+      "Website bug fixing.",
+      "Layout and responsive issue correction.",
+      "Plugin configuration and compatibility checks.",
+      "Performance improvement.",
+      "Existing website customization.",
+      "New feature implementation.",
+      "Website functionality testing.",
+    ],
+    technologies: ["WordPress", "Elementor", "WordPress Plugins", "HTML5", "CSS3", "JavaScript", "PHP"],
   },
   {
     id: 10,
@@ -591,6 +693,19 @@ export const SERVICES = [
     desc: "Clean, functional admin panels with data tables, charts, and user management.",
     icon: "LayoutDashboard",
     color: "orange",
+    capabilities: [
+      "Custom dashboard development.",
+      "Administrative management interfaces.",
+      "Data tables and structured data presentation.",
+      "CRUD operations.",
+      "User and record management.",
+      "Search, filtering, and pagination.",
+      "Charts and data visualization.",
+      "REST API integration.",
+      "MySQL database integration.",
+      "Responsive dashboard interfaces.",
+    ],
+    technologies: ["React", "JavaScript", "Node.js", "Express.js", "Python", "Flask", "MySQL", "Bootstrap", "REST APIs"],
   },
   {
     id: 11,
@@ -598,6 +713,18 @@ export const SERVICES = [
     desc: "Professional, modern business websites that build credibility and generate leads.",
     icon: "Building2",
     color: "blue",
+    capabilities: [
+      "Professional business website design.",
+      "Homepage and landing page development.",
+      "About, Services, and Contact pages.",
+      "Brand-consistent layouts.",
+      "Lead-generation sections.",
+      "Contact form integration.",
+      "Responsive business website design.",
+      "Clear navigation and call-to-action sections.",
+      "Basic on-page SEO structure.",
+    ],
+    technologies: ["WordPress", "Elementor", "HTML5", "CSS3", "JavaScript", "Bootstrap", "Responsive Design"],
   },
 ];
 

@@ -29,7 +29,7 @@ export function ServicesSection() {
           </motion.h2>
           <motion.p initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={fiu} transition={{ duration: 0.5, delay: 0.15 }}
             className="text-muted-foreground text-lg">
-            From WordPress development to AI-powered systems — end-to-end solutions that deliver real business value.
+            From WordPress development to AI-powered systems end-to-end solutions that deliver real business value.
           </motion.p>
         </div>
 
@@ -47,23 +47,21 @@ export function ServicesSection() {
                 </div>
                 <h3 className="text-sm font-semibold text-foreground mb-2 leading-snug">{s.title}</h3>
                 <p className="text-xs text-muted-foreground leading-relaxed">{s.desc}</p>
-                {"capabilities" in s && (
-                  <details className="mt-4">
-                    <summary className="cursor-pointer text-xs font-medium text-primary">Services included</summary>
-                    <div className="pt-3">
-                      <ul className="space-y-2 text-xs text-muted-foreground leading-relaxed list-disc pl-4">
-                        {s.capabilities.map((capability) => <li key={capability}>{capability}</li>)}
-                      </ul>
-                      <div className="flex flex-wrap gap-1.5 mt-4">
-                        {s.technologies.map((technology) => (
-                          <span key={technology} className="rounded-full border border-border/60 px-2 py-1 text-[10px] text-muted-foreground">
-                            {technology}
-                          </span>
-                        ))}
-                      </div>
+                <details className="mt-4">
+                  <summary className="cursor-pointer text-xs font-medium text-primary">Services included</summary>
+                  <div className="pt-3">
+                    <ul className="space-y-2 text-xs text-muted-foreground leading-relaxed list-disc pl-4">
+                      {s.capabilities.map((capability) => <li key={capability}>{capability}</li>)}
+                    </ul>
+                    <div role="group" aria-label="Technologies used" className="flex flex-wrap gap-1.5 mt-4">
+                      {s.technologies.map((technology) => (
+                        <span key={technology} className="rounded-full border border-border/60 px-2 py-1 text-[10px] text-muted-foreground">
+                          {technology}
+                        </span>
+                      ))}
                     </div>
-                  </details>
-                )}
+                  </div>
+                </details>
                 <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" style={{ boxShadow: `inset 0 0 40px ${c}08` }} />
               </motion.div>
             );

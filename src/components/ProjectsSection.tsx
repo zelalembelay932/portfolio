@@ -101,38 +101,89 @@ function ProjectCard({ project }: { project: Project }) {
 
 export function ProjectsSection() {
   return (
-    <section id="projects" className="relative py-24 lg:py-32 bg-background overflow-hidden">
+    <section
+      id="projects"
+      className="relative py-24 lg:py-32 bg-background overflow-hidden"
+    >
       <div className="absolute right-1/4 top-1/3 w-[500px] h-[500px] rounded-full bg-accent/3 blur-[130px] pointer-events-none" />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={fiu} transition={{ duration: 0.5 }} className="flex items-center gap-3 mb-4">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={fiu}
+          transition={{ duration: 0.5 }}
+          className="flex items-center gap-3 mb-4"
+        >
           <div className="h-px w-12 bg-primary/60" />
-          <span className="text-primary text-sm font-mono font-medium tracking-wider uppercase">03. Projects</span>
+          <span className="text-primary text-sm font-mono font-medium tracking-wider uppercase">
+            03. Projects
+          </span>
         </motion.div>
-        <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={fiu} transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+        <motion.h2
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={fiu}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4"
+          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+        >
           Featured{" "}
-          <span style={{ background: "linear-gradient(135deg, oklch(0.70 0.18 195) 0%, oklch(0.68 0.22 270) 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
+          <span
+            style={{
+              background:
+                "linear-gradient(135deg, oklch(0.70 0.18 195) 0%, oklch(0.68 0.22 270) 100%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text",
+            }}
+          >
             Work
           </span>
         </motion.h2>
-        <motion.p initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={fiu} transition={{ duration: 0.5, delay: 0.15 }}
-          className="text-muted-foreground text-lg mb-12 max-w-2xl">
-          Real projects delivered for real clients — WordPress platforms, e-commerce stores, Flask systems, and AI-powered tools.
+        <motion.p
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={fiu}
+          transition={{ duration: 0.5, delay: 0.15 }}
+          className="text-muted-foreground text-lg mb-12 max-w-2xl"
+        >
+          Real projects delivered for real clients Full-stack Application, WordPress platforms, e-commerce stores, Flask systems, and AI-powered
+          tools.
         </motion.p>
 
         <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-6">
           {PROJECTS.map((p, i) => (
-            <motion.div key={p.id} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-60px" }} variants={fiu} transition={{ duration: 0.5, delay: i * 0.09 }}>
+            <motion.div
+              key={p.id}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-60px" }}
+              variants={fiu}
+              transition={{ duration: 0.5, delay: i * 0.09 }}
+            >
               <ProjectCard project={p} />
             </motion.div>
           ))}
         </div>
 
         {/* GitHub CTA */}
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={fiu} transition={{ duration: 0.5, delay: 0.3 }}
-          className="mt-10 flex items-center justify-center gap-4">
-          <a href="https://github.com/zelalembelay932" target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold rounded-xl border border-border/60 bg-secondary/50 text-foreground hover:border-primary/40 hover:bg-primary/10 transition-all duration-200">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={fiu}
+          transition={{ duration: 0.5, delay: 0.3 }}
+          className="mt-10 flex items-center justify-center gap-4"
+        >
+          <a
+            href="https://github.com/zelalembelay932"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold rounded-xl border border-border/60 bg-secondary/50 text-foreground hover:border-primary/40 hover:bg-primary/10 transition-all duration-200"
+          >
             <Github className="w-4 h-4" /> View All on GitHub
           </a>
         </motion.div>
