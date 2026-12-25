@@ -257,8 +257,8 @@ export const PROJECTS: Project[] = [
     ],
     outcome:
       "Enables responsive browsing of movie and television catalogues through dynamically loaded categories and carousels.",
-    githubUrl:
-      "https://github.com/zelalembelay932/AI-Powered-Fullstack-Application-Development/tree/main/Phase-4/week-1/netflix-clone",
+    githubUrl: "https://github.com/zelalembelay932/Netflix",
+    liveUrl: "https://netflix.zelalem.tech",
   },
   {
     id: 1,
