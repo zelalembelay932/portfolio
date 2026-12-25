@@ -262,8 +262,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 1,
-    title: "Cellsys Biosciences",
-    client: "Advanced Cellular Solutions",
+    title: "Website Development for Pharma/Biotech Company",
+    client: "Advanced Cellular Solutions Cellsys Biosciences",
     category: "WordPress Corporate",
     color: "cyan",
     badge: "WordPress",
@@ -843,10 +843,40 @@ export const EDUCATION_CERTIFICATES: EducationCertificate[] = [
 
 
 
+// ---- TESTIMONIALS ----
+export interface Testimonial {
+  id: number;
+  clientName: string;
+  role?: string;
+  company?: string;
+  platform: "Upwork" | "LinkedIn" | "Direct Client";
+  project: string;
+  review: string;
+  projectStatus?: string;
+  rating?: number;
+  date?: string;
+  sourceUrl?: string;
+  screenshot?: string;
+}
+
+export const TESTIMONIALS: Testimonial[] = [
+  {
+    id: 1,
+    clientName: "Upwork Client",
+    platform: "Upwork",
+    project: "Website Development for Pharma/Biotech Company",
+    review: "Very Committed and helpful. Patiently handled the project. Thanks",
+    projectStatus: "Completed successfully",
+    rating: 5,
+    screenshot: "/images/testimonials/upwork-pharma-biotech-review.webp",
+    
+  },
+];
+
 // ---- TRUST METRICS ----
 export const TRUST_METRICS = [
   { value: "5+", label: "Projects Delivered", sub: "Real-world web & systems projects" },
-  { value: "3", label: "Live WordPress Sites", sub: "Production sites running today" },
+  { value: "5+", label: "Live WordPress Sites", sub: "Production sites running today" },
   { value: "2", label: "Custom Systems Built", sub: "Flask-based web applications" },
   { value: "1", label: "AI System Deployed", sub: "Face recognition at a college" },
   { value: "6+", label: "Technologies Mastered", sub: "Across full stack and AI" },
