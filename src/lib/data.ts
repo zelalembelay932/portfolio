@@ -188,7 +188,7 @@ export const PROJECTS: Project[] = [
     outcome:
       "Brings community Q&A, semantic discovery, AI assistance, and document-grounded answers together in one platform.",
     githubUrl:
-      "https://github.com/zelalembelay932/AI-Powered-Fullstack-Application-Development/tree/main/Phase-4/week-3/AI-Powered-Evangadi-Forum",
+      "https://github.com/zelalembelay932/Evangadi-Forum",
     liveUrl: "https://aipoweredevangadiforum.zelalem.tech/",
   },
   {
@@ -223,8 +223,8 @@ export const PROJECTS: Project[] = [
     outcome:
       "Provides a Gemini-powered conversation experience with saved history, recent context, and token usage tracking.",
     githubUrl:
-      "https://github.com/zelalembelay932/AI-Powered-Fullstack-Application-Development/tree/main/Phase-4/week-2/chatgpt-clone",
-    liveUrl: "https://chat.zelalem.tech/",
+      "https://github.com/zelalembelay932/chatgpt-clone",
+    liveUrl: "https://chat.zelalem.tech",
   },
   {
     id: 10,
@@ -258,7 +258,7 @@ export const PROJECTS: Project[] = [
     outcome:
       "Enables responsive browsing of movie and television catalogues through dynamically loaded categories and carousels.",
     githubUrl: "https://github.com/zelalembelay932/Netflix",
-    liveUrl: "https://netflix.zelalem.tech",
+    liveUrl: "https://netmovies.zelalem.tech",
   },
   {
     id: 1,
