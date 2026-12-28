@@ -871,6 +871,15 @@ export const TESTIMONIALS: Testimonial[] = [
     screenshot: "/images/testimonials/upwork-pharma-biotech-review.webp",
     
   },
+  {
+    id: 2,
+    clientName: "Oliyad Desalegn",
+    platform: "LinkedIn",
+    project: "Jora Defense Club Website Development",
+    review: "He demonstrated professionalism, commitment, and a good understanding of our website requirements. I appreciate his work and would recommend him for WordPress website development projects.",
+    date: "December 28, 2026",
+    screenshot: "/images/testimonials/linkedin-jora-defense-recommendation.webp",
+  },
 ];
 
 // ---- TRUST METRICS ----
