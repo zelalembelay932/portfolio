@@ -402,8 +402,7 @@ export function ContactSection() {
                 )}
               </button>
               <p className="text-xs text-muted-foreground text-center">
-                Your contact details and message are sent via Supabase and
-                Resend to deliver your inquiry.
+                Your contact details and message are sent securely to Zelalem.
               </p>
             </form>
           </motion.div>

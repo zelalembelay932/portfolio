@@ -144,7 +144,7 @@ function CertificateCard({ certificate }: { certificate: (typeof EDUCATION_CERTI
       ) : (
         <div className="mb-4 flex h-36 flex-col items-center justify-center gap-2 rounded-lg border border-border/40 bg-card/40 text-center text-xs text-muted-foreground">
           <Award className="h-6 w-6 text-primary/70" aria-hidden="true" />
-          <span>Certificate image not available</span>
+          <span>Certificate</span>
         </div>
       )}
 

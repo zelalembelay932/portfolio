@@ -1,0 +1,23 @@
+{
+  "name": "zelalem-portfolio-backend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "migrate": "node src/run-migrations.js",
+    "test": "node --test",
+    "test:watch": "node --test --watch"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "luxon": "^3.7.2",
+    "mysql2": "^3.15.3",
+    "nodemailer": "^7.0.12",
+    "zod": "^3.25.76"
+  }
+}
