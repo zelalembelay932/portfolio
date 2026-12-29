@@ -23,14 +23,4 @@ export const createUser = async (data: CreateUserRequest): Promise<User> => {
   return response.data;
 };
 
-// supabase 请求示例
-// export const getUserById = async (id: number): Promise<User | null> => {
-//   const { data, error } = await supabase
-//     .from("users")
-//     .select("*")
-//     .eq("id", id)
-//     .single();
-
-//   if (error) return null;
-//   return data as User;
 // };
