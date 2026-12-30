@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { PortfolioChatMessage } from "@/lib/portfolioChatTypes";
 import {
   PortfolioChatApiError,
-  sendPortfolioChatMessage,
+  streamPortfolioChatMessage,
 } from "@/lib/portfolioChatApi";
 
 const STORAGE_KEY = "zelalem.portfolio-chat.v1";
@@ -97,6 +97,7 @@ export function usePortfolioChat() {
     initialConversation.messages,
   );
   const [pendingMessage, setPendingMessage] = useState("");
+  const [streamingReply, setStreamingReply] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [storageWarning, setStorageWarning] = useState<string | null>(
@@ -123,8 +124,13 @@ export function usePortfolioChat() {
 
     try {
       const requestMessages = makeRequestMessages(messages, text);
-      const response = await sendPortfolioChatMessage(
+      const response = await streamPortfolioChatMessage(
         requestMessages,
+        (textChunk) => {
+          if (!controller.signal.aborted) {
+            setStreamingReply((current) => current + textChunk);
+          }
+        },
         controller.signal,
       );
       if (controller.signal.aborted) return;
@@ -135,9 +141,11 @@ export function usePortfolioChat() {
       ].slice(-MAX_SAVED_MESSAGES);
       setMessages(nextMessages);
       setPendingMessage("");
+      setStreamingReply("");
       setStorageWarning(saveConversation(nextMessages));
     } catch (requestError) {
       if (controller.signal.aborted) return;
+      setStreamingReply("");
       setError(
         requestError instanceof PortfolioChatApiError
           ? requestError.message
@@ -154,6 +162,7 @@ export function usePortfolioChat() {
     controllerRef.current = null;
     setMessages([]);
     setPendingMessage("");
+    setStreamingReply("");
     setIsLoading(false);
     setError(null);
     setStorageWarning(clearSavedConversation());
@@ -163,12 +172,14 @@ export function usePortfolioChat() {
     controllerRef.current?.abort();
     controllerRef.current = null;
     setPendingMessage("");
+    setStreamingReply("");
     setIsLoading(false);
   }, []);
 
   return {
     messages,
     pendingMessage,
+    streamingReply,
     isLoading,
     error,
     storageWarning,

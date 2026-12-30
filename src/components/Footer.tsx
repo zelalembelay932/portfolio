@@ -1,11 +1,10 @@
-import { motion } from "framer-motion";
 import { PERSONAL } from "@/lib/data";
 import { Code2, Heart, Github, Linkedin } from "lucide-react";
 import { SiWhatsapp, SiTelegram } from "react-icons/si";
 
 const LINKS = [
   { label: "About", id: "about" }, { label: "Skills", id: "skills" }, { label: "Projects", id: "projects" },
-  { label: "Services", id: "services" }, { label: "Education", id: "education" }, { label: "Blog", id: "blog" }, { label: "Contact", id: "contact" },
+  { label: "Services", id: "services" }, { label: "Education", id: "education" }, { label: "Trust", id: "trust" }, { label: "Testimonials", id: "testimonials" }, { label: "Blog", id: "blog" }, { label: "Contact", id: "contact" },
 ];
 const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 

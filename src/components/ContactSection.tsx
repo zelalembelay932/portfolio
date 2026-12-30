@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { PERSONAL, PROFILE_IMAGE } from "@/lib/data";
+import { m as motion } from "framer-motion";
+import { PERSONAL } from "@/lib/data";
+import { ProfileImage } from "@/components/ProfileImage";
 import { Mail, Phone, MapPin, Send, Github, Linkedin, CheckCircle2, AlertCircle } from "lucide-react";
 import { SiUpwork, SiWhatsapp, SiTelegram } from "react-icons/si";
 import { sendContactEmail } from "@/lib/contactEmail";
@@ -41,10 +42,7 @@ export function ContactSection() {
   };
 
   return (
-    <section
-      id="contact"
-      className="relative py-24 lg:py-32 bg-secondary/20 overflow-hidden"
-    >
+    <section className="relative py-24 lg:py-32 bg-secondary/20 overflow-hidden">
       <div className="absolute left-1/4 bottom-0 w-[600px] h-[500px] rounded-full bg-primary/4 blur-[150px] pointer-events-none" />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -110,9 +108,9 @@ export function ContactSection() {
                 className="w-16 h-16 rounded-full overflow-hidden border-2 shrink-0"
                 style={{ borderColor: "oklch(0.70 0.18 195 / 0.4)" }}
               >
-                <img
-                  src={PROFILE_IMAGE}
+                <ProfileImage
                   alt="Zelalem Belay"
+                  sizes="64px"
                   className="w-full h-full object-cover object-top"
                 />
               </div>

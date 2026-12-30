@@ -1,6 +1,7 @@
 # Hostinger SMTP Setup
 
 Use an existing Hostinger mailbox. The mailbox password is required; the hPanel password is not the SMTP password.
+The backend uses Nodemailer 11.4.1 and retains the standard Hostinger SMTP transport with TLS on port 465.
 
 ```text
 SMTP_HOST=smtp.hostinger.com

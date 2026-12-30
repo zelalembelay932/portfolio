@@ -1,8 +1,9 @@
 import { useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { ArrowDown, Github, Linkedin, MessageCircle, Zap } from "lucide-react";
 import { SiUpwork, SiWordpress, SiWhatsapp } from "react-icons/si";
-import { PERSONAL, PROFILE_IMAGE, STATS } from "@/lib/data";
+import { PERSONAL, STATS } from "@/lib/data";
+import { ProfileImage } from "@/components/ProfileImage";
 
 const ROLE_COLORS: Record<string, string> = {
   "AI-Powered Full-Stack Developer": "oklch(0.68 0.22 270)",
@@ -18,33 +19,141 @@ function AnimatedBackground() {
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mobileQuery = window.matchMedia("(max-width: 767px)");
     let t = 0;
-    let id: number;
-    const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
-    resize();
-    window.addEventListener("resize", resize);
+    let animationFrame: number | undefined;
+    let lastFrameTime = 0;
+    let width = 0;
+    let height = 0;
+    let maxDistance = 1;
+    let isVisible = !("IntersectionObserver" in window);
+    let prefersReducedMotion = reducedMotionQuery.matches;
+    let particles: { x: number; y: number; distance: number }[] = [];
+
     const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const sp = 45;
-      for (let i = 0; i <= Math.ceil(canvas.width / sp); i++) {
-        for (let j = 0; j <= Math.ceil(canvas.height / sp); j++) {
-          const x = i * sp, y = j * sp;
-          const d = Math.sqrt((x - canvas.width / 2) ** 2 + (y - canvas.height / 2) ** 2);
-          const max = Math.sqrt((canvas.width / 2) ** 2 + (canvas.height / 2) ** 2);
-          const a = (1 - d / max) * 0.3 + Math.sin(t * 0.015 + d * 0.008) * 0.08;
-          ctx.beginPath();
-          ctx.arc(x, y, 1.2, 0, Math.PI * 2);
-          ctx.fillStyle = `oklch(0.70 0.18 195 / ${Math.max(0, a)})`;
-          ctx.fill();
+      ctx.clearRect(0, 0, width, height);
+      for (const particle of particles) {
+        const alpha =
+          (1 - particle.distance / maxDistance) * 0.3 +
+          Math.sin(t * 0.015 + particle.distance * 0.008) * 0.08;
+        ctx.beginPath();
+        ctx.arc(particle.x, particle.y, 1.2, 0, Math.PI * 2);
+        ctx.fillStyle = `oklch(0.70 0.18 195 / ${Math.max(0, alpha)})`;
+        ctx.fill();
+      }
+    };
+
+    const canAnimate = () =>
+      isVisible && !document.hidden && !prefersReducedMotion;
+
+    const stopAnimation = () => {
+      if (animationFrame !== undefined) {
+        cancelAnimationFrame(animationFrame);
+        animationFrame = undefined;
+      }
+    };
+
+    const animate = (time: number) => {
+      if (!canAnimate()) {
+        animationFrame = undefined;
+        return;
+      }
+
+      const frameInterval = mobileQuery.matches ? 1000 / 24 : 1000 / 30;
+      if (time - lastFrameTime >= frameInterval) {
+        lastFrameTime = time;
+        t += 1;
+        draw();
+      }
+      animationFrame = requestAnimationFrame(animate);
+    };
+
+    const syncAnimation = () => {
+      if (prefersReducedMotion) {
+        stopAnimation();
+        draw();
+        return;
+      }
+
+      if (canAnimate() && animationFrame === undefined) {
+        lastFrameTime = 0;
+        animationFrame = requestAnimationFrame(animate);
+      } else if (!canAnimate()) {
+        stopAnimation();
+      }
+    };
+
+    const resize = () => {
+      const bounds = canvas.getBoundingClientRect();
+      const nextWidth = Math.round(bounds.width);
+      const nextHeight = Math.round(bounds.height);
+      if (nextWidth === width && nextHeight === height) return;
+
+      width = nextWidth;
+      height = nextHeight;
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
+      ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+      const spacing = mobileQuery.matches ? 80 : 56;
+      const centerX = width / 2;
+      const centerY = height / 2;
+      maxDistance = Math.hypot(centerX, centerY) || 1;
+      particles = [];
+
+      for (let x = 0; x <= width; x += spacing) {
+        for (let y = 0; y <= height; y += spacing) {
+          particles.push({
+            x,
+            y,
+            distance: Math.hypot(x - centerX, y - centerY),
+          });
         }
       }
-      t++;
-      id = requestAnimationFrame(draw);
+
+      draw();
     };
-    draw();
-    return () => { cancelAnimationFrame(id); window.removeEventListener("resize", resize); };
+
+    const handleVisibilityChange = () => syncAnimation();
+    const handleReducedMotionChange = (event: MediaQueryListEvent) => {
+      prefersReducedMotion = event.matches;
+      syncAnimation();
+    };
+    const observer =
+      "IntersectionObserver" in window
+        ? new IntersectionObserver(([entry]) => {
+            isVisible = entry.isIntersecting;
+            syncAnimation();
+          })
+        : undefined;
+
+    observer?.observe(canvas);
+    window.addEventListener("resize", resize, { passive: true });
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    mobileQuery.addEventListener("change", resize);
+    reducedMotionQuery.addEventListener("change", handleReducedMotionChange);
+    resize();
+    syncAnimation();
+
+    return () => {
+      stopAnimation();
+      observer?.disconnect();
+      window.removeEventListener("resize", resize);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      mobileQuery.removeEventListener("change", resize);
+      reducedMotionQuery.removeEventListener("change", handleReducedMotionChange);
+    };
   }, []);
-  return <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none" aria-hidden />;
+  return (
+    <canvas
+      ref={canvasRef}
+      className="absolute inset-0 h-full w-full pointer-events-none"
+      aria-hidden="true"
+    />
+  );
 }
 
 const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -227,9 +336,11 @@ export function HeroSection() {
                 }}
               >
                 <div className="w-full h-full rounded-full overflow-hidden border-4 border-background">
-                  <img
-                    src={PROFILE_IMAGE}
+                  <ProfileImage
                     alt="Zelalem Belay — AI-Powered Full-Stack Application Developer and WordPress Developer"
+                    sizes="(min-width: 1024px) 288px, (min-width: 640px) 256px, 224px"
+                    loading="eager"
+                    fetchPriority="high"
                     className="w-full h-full object-cover object-top"
                   />
                 </div>

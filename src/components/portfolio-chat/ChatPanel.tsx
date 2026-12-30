@@ -46,12 +46,15 @@ export function ChatPanel({
     ...(chat.pendingMessage
       ? [{ role: "user", text: chat.pendingMessage } as const]
       : []),
+    ...(chat.streamingReply
+      ? [{ role: "assistant", text: chat.streamingReply } as const]
+      : []),
   ];
 
   useEffect(() => {
     const container = scrollRef.current;
     if (container) container.scrollTop = container.scrollHeight;
-  }, [visibleMessages.length, chat.isLoading, chat.error]);
+  }, [visibleMessages.length, chat.isLoading, chat.streamingReply, chat.error]);
 
   useEffect(() => {
     if (mode === "chat") textareaRef.current?.focus();
@@ -176,7 +179,7 @@ export function ChatPanel({
               onCopy={copyResponse}
             />
           ))}
-          {chat.isLoading && (
+          {chat.isLoading && !chat.streamingReply && (
             <div className="flex items-center gap-2 text-xs text-muted-foreground" role="status">
               <span className="flex gap-1" aria-hidden="true">
                 <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-primary" />
