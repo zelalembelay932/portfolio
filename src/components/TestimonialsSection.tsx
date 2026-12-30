@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { CheckCircle2, ExternalLink, MessageSquareQuote, Quote, Star } from "lucide-react";
 import { TESTIMONIALS, type Testimonial } from "@/lib/data";
 
@@ -88,7 +88,10 @@ function TestimonialCard({ testimonial, index }: { testimonial: Testimonial; ind
           <img
             src={testimonial.screenshot}
             alt={`Screenshot of ${testimonial.platform} feedback from ${testimonial.clientName}`}
+            width={testimonial.platform === "LinkedIn" ? 520 : 975}
+            height={testimonial.platform === "LinkedIn" ? 478 : 763}
             loading="lazy"
+            decoding="async"
             className="max-h-72 w-full object-contain"
           />
         </a>
@@ -132,7 +135,6 @@ function TestimonialCard({ testimonial, index }: { testimonial: Testimonial; ind
 export function TestimonialsSection() {
   return (
     <section
-      id="testimonials"
       aria-labelledby="testimonials-title"
       className="relative overflow-hidden bg-background py-24 lg:py-32"
     >

@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { SERVICES } from "@/lib/data";
 import { Globe, ShoppingCart, Building2, Code2, ClipboardList, Database, Layout, Wrench, LayoutDashboard, Scan, BrainCircuit } from "lucide-react";
 
@@ -12,7 +12,7 @@ const fiu = { hidden: { opacity: 0, y: 28 }, visible: { opacity: 1, y: 0 } };
 
 export function ServicesSection() {
   return (
-    <section id="services" className="relative py-24 lg:py-32 bg-secondary/20 overflow-hidden">
+    <section className="relative py-24 lg:py-32 bg-secondary/20 overflow-hidden">
       <div className="absolute left-1/4 top-1/4 w-[600px] h-[600px] rounded-full bg-primary/3 blur-[150px] pointer-events-none" />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={fiu} transition={{ duration: 0.5 }} className="flex items-center gap-3 mb-4">

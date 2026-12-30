@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Code2, ExternalLink } from "lucide-react";
 
 const NAV_LINKS = [
@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { label: "Projects", id: "projects" },
   { label: "Services", id: "services" },
   { label: "Education", id: "education" },
+  { label: "Trust", id: "trust" },
   { label: "Testimonials", id: "testimonials" },
   // { label: "Blog", id: "blog" },
   { label: "Contact", id: "contact" },

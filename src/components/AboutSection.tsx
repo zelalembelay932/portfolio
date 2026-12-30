@@ -1,7 +1,8 @@
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { MapPin, GraduationCap, Code2, Database, Layers } from "lucide-react";
 import { SiWordpress } from "react-icons/si";
-import { PERSONAL, PROFILE_IMAGE } from "@/lib/data";
+import { PERSONAL } from "@/lib/data";
+import { ProfileImage } from "@/components/ProfileImage";
 
 const fiu = {
   hidden: { opacity: 0, y: 28 },
@@ -20,10 +21,7 @@ const HIGHLIGHTS = [
 
 export function AboutSection() {
   return (
-    <section
-      id="about"
-      className="relative py-24 lg:py-32 bg-background overflow-hidden"
-    >
+    <section className="relative py-24 lg:py-32 bg-background overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-primary/4 blur-[140px]" />
       </div>
@@ -60,9 +58,9 @@ export function AboutSection() {
                 className="w-48 h-48 lg:w-56 lg:h-56 rounded-2xl overflow-hidden border-2"
                 style={{ borderColor: "oklch(0.70 0.18 195 / 0.4)" }}
               >
-                <img
-                  src={PROFILE_IMAGE}
+                <ProfileImage
                   alt="Zelalem Belay"
+                  sizes="(min-width: 1024px) 224px, 192px"
                   className="w-full h-full object-cover object-top"
                 />
               </div>

@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { EDUCATION, EDUCATION_CERTIFICATES, EVANGADI_EDUCATION } from "@/lib/data";
 import { Award, BookOpen, CheckCircle2, ChevronDown, ExternalLink, GraduationCap, MapPin } from "lucide-react";
 
@@ -137,8 +137,11 @@ function CertificateCard({ certificate }: { certificate: (typeof EDUCATION_CERTI
           <img
             src={certificate.image}
             alt={`${certificate.title} certificate from ${certificate.institution}`}
+            width={840}
+            height={594}
             className="max-h-56 w-full object-contain"
             loading="lazy"
+            decoding="async"
           />
         </a>
       ) : (
@@ -188,7 +191,7 @@ function CertificateCard({ certificate }: { certificate: (typeof EDUCATION_CERTI
 
 export function EducationSection() {
   return (
-    <section id="education" className="relative overflow-hidden bg-background py-24 lg:py-32">
+    <section className="relative overflow-hidden bg-background py-24 lg:py-32">
       <div className="absolute left-1/2 top-0 h-[400px] w-[600px] -translate-x-1/2 rounded-full bg-primary/3 blur-[130px]" />
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div

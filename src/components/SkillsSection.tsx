@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence } from "framer-motion";
 import { SKILL_GROUPS } from "@/lib/data";
 import { SiWordpress } from "react-icons/si";
 
@@ -26,7 +26,7 @@ export function SkillsSection() {
   const color = colorMap[group.color];
 
   return (
-    <section id="skills" className="relative py-24 lg:py-32 bg-secondary/20 overflow-hidden">
+    <section className="relative py-24 lg:py-32 bg-secondary/20 overflow-hidden">
       <div className="absolute right-0 top-1/3 w-[500px] h-[500px] rounded-full bg-accent/4 blur-[130px] pointer-events-none" />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={fiu} transition={{ duration: 0.5 }} className="flex items-center gap-3 mb-4">
