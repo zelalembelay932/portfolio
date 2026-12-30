@@ -4,7 +4,7 @@ import { consumeRateLimit, requestIdentifier } from "../services/rateLimit.servi
 import { sendContactEmail } from "../services/email.service.js";
 import { sendError, sendSuccess } from "../utils/response.js";
 
-export function createContactController(pool) {
+export function createContactController(pool, deliverEmail = sendContactEmail) {
   return async function contact(req, res) {
     const parsed = contactSchema.safeParse(req.body);
     if (!parsed.success) {
@@ -28,7 +28,7 @@ export function createContactController(pool) {
     }
 
     try {
-      await sendContactEmail({
+      await deliverEmail({
         ...payload,
         subjectLabel: contactSubjectLabels[payload.subject],
       });

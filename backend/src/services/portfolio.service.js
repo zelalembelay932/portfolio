@@ -36,7 +36,7 @@ Do not invent experience, dates, client identities, prices, qualifications, cert
 
 export const portfolioKnowledgeSections = {
   identity: `Zelalem Belay is an AI-powered full-stack application developer and WordPress developer based in Adama, Oromia, Ethiopia.`,
-  skills: `Skills: HTML5, CSS3, JavaScript ES6+, React, Vite, Node.js, Express.js, REST APIs, authentication, JWT, Python, Flask, PHP, MySQL, SQL, Google Gemini API, RAG, vector embeddings, semantic search, OpenCV, WordPress, WooCommerce, Elementor, and website maintenance.`,
+  skills: `Skills: HTML5, CSS3, JavaScript ES6+, React, Vite, Node.js, Express.js, REST APIs, authentication, JWT, Python, Flask, PHP, MySQL, SQL, Google Gemini API, RAG, vector embeddings, semantic search, OpenCV, WordPress custom themes and plugins, WooCommerce, Elementor/page builders, website maintenance, and HTML/CSS/JavaScript customization.`,
   projects: `Verified projects include: AI-Powered Evangadi Forum, ChatGPT-Inspired AI Assistant, MyAI Frame, AI-Powered Legal Case Management System, Face Recognition Attendance System, and a Multi-Language Voice Chatbot.`,
   services: `Services include WordPress and WooCommerce development, full-stack web applications, MySQL database design and optimization, AI-powered applications, website maintenance, and computer vision or face recognition systems.`,
   education: `Education and certifications should only be discussed from information currently verified in the portfolio page. Do not infer or invent additional education or certificates.`,
@@ -46,13 +46,22 @@ export const portfolioKnowledgeSections = {
 export function selectPortfolioContext(message) {
   const text = message.toLowerCase();
   const selected = [portfolioKnowledgeSections.identity];
-  if (/skill|technology|tech stack|stack|capability|tool|language/.test(text)) selected.push(portfolioKnowledgeSections.skills);
-  if (/project|built|portfolio|work|forum|assistant|application|system/.test(text)) selected.push(portfolioKnowledgeSections.projects);
-  if (/service|offer|provide|wordpress|woocommerce|develop|maintenance/.test(text)) selected.push(portfolioKnowledgeSections.services);
-  if (/education|degree|certificate|certification|study|university|school/.test(text)) selected.push(portfolioKnowledgeSections.education);
-  if (/contact|email|phone|hire|location|where|work with|reach/.test(text)) selected.push(portfolioKnowledgeSections.contact);
+  const includes = (pattern) => pattern.test(text);
+  const asksAboutSkills = includes(/skill|technology|tech stack|stack|capability|tool|language|experience|expertise/);
+  const asksAboutProjects = includes(/project|built|portfolio|work|forum|assistant|application|system/);
+  const asksAboutServices = includes(/service|offer|provide|wordpress|woocommerce|develop|maintenance|hire/);
+
+  if (asksAboutSkills || asksAboutServices) selected.push(portfolioKnowledgeSections.skills);
+  if (asksAboutProjects) selected.push(portfolioKnowledgeSections.projects);
+  if (asksAboutServices) selected.push(portfolioKnowledgeSections.services);
+  if (includes(/education|degree|certificate|certification|study|university|school/)) {
+    selected.push(portfolioKnowledgeSections.education);
+  }
+  if (includes(/contact|email|phone|hire|location|where|work with|reach/)) {
+    selected.push(portfolioKnowledgeSections.contact);
+  }
   if (selected.length === 1) {
     selected.push(portfolioKnowledgeSections.skills, portfolioKnowledgeSections.projects, portfolioKnowledgeSections.services, portfolioKnowledgeSections.contact);
   }
-  return selected.join("\n");
+  return [...new Set(selected)].join("\n");
 }

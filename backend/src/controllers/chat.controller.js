@@ -1,10 +1,15 @@
 import { env } from "../config/env.js";
 import { chatSchema } from "../validators/chat.validator.js";
 import { consumeRateLimit, requestIdentifier } from "../services/rateLimit.service.js";
-import { generatePortfolioReply } from "../services/gemini.service.js";
+import { generatePortfolioReply, streamPortfolioReply } from "../services/gemini.service.js";
 import { sendError, sendSuccess } from "../utils/response.js";
 
-export function createChatController(pool, generateReply = generatePortfolioReply) {
+export function createChatController(
+  pool,
+  generateReply = generatePortfolioReply,
+  generateStreamReply = streamPortfolioReply,
+  streaming = false,
+) {
   return async function chat(req, res) {
     const parsed = chatSchema.safeParse(req.body);
     if (!parsed.success) {
@@ -36,9 +41,40 @@ export function createChatController(pool, generateReply = generatePortfolioRepl
 
     let result;
     try {
-      result = await generateReply(parsed.data.messages, {
-        signal: clientController.signal,
+      if (streaming) {
+        res.status(200);
+        res.set("content-type", "text/event-stream; charset=utf-8");
+        res.set("cache-control", "no-cache, no-transform");
+        res.set("connection", "keep-alive");
+        res.set("x-accel-buffering", "no");
+        res.flushHeaders?.();
+        result = await generateStreamReply(parsed.data.messages, {
+          signal: clientController.signal,
+          onToken(text) {
+            if (!clientController.signal.aborted && !res.destroyed && !res.writableEnded) {
+              res.write(`event: delta\ndata: ${JSON.stringify({ text })}\n\n`);
+            }
+          },
+        });
+      } else {
+        result = await generateReply(parsed.data.messages, {
+          signal: clientController.signal,
+        });
+      }
+    } catch (error) {
+      if (!streaming) throw error;
+      console.error("Gemini stream controller failed", {
+        failureCategory: "controller_error",
+        name: error instanceof Error ? error.name : "UnknownError",
       });
+      if (!clientController.signal.aborted && !res.destroyed && !res.writableEnded) {
+        res.write(`event: error\ndata: ${JSON.stringify({
+          code: "service_unavailable",
+          message: "I'm temporarily unable to respond. Please try again shortly or contact Zelalem directly.",
+        })}\n\n`);
+        res.end();
+      }
+      return;
     } finally {
       req.removeListener("aborted", abortOnRequestAbort);
       res.removeListener("close", abortOnResponseClose);
@@ -48,11 +84,19 @@ export function createChatController(pool, generateReply = generatePortfolioRepl
       return;
     }
     if (!result.ok) {
-      if (result.reason === "authentication") {
-        console.error("Gemini authentication failed");
-        return sendError(res, 503, "service_unavailable", "I'm temporarily unable to respond. Please try again shortly or contact Zelalem directly.");
+      if (streaming) {
+        res.write(`event: error\ndata: ${JSON.stringify({
+          code: "service_unavailable",
+          message: "I'm temporarily unable to respond. Please try again shortly or contact Zelalem directly.",
+        })}\n\n`);
+        return res.end();
       }
       return sendError(res, 503, "service_unavailable", "I'm temporarily unable to respond. Please try again shortly or contact Zelalem directly.");
+    }
+
+    if (streaming) {
+      res.write("event: done\ndata: {}\n\n");
+      return res.end();
     }
 
     return sendSuccess(res, 200, { reply: result.reply });

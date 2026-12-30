@@ -4,7 +4,7 @@ import { consumeRateLimit, requestIdentifier } from "../services/rateLimit.servi
 import { sendAppointmentEmail } from "../services/email.service.js";
 import { sendError, sendSuccess } from "../utils/response.js";
 
-export function createAppointmentController(pool) {
+export function createAppointmentController(pool, deliverEmail = sendAppointmentEmail) {
   return async function appointment(req, res) {
     const parsed = appointmentSchema.safeParse(req.body);
     if (!parsed.success) {
@@ -82,7 +82,7 @@ export function createAppointmentController(pool) {
     };
 
     try {
-      await sendAppointmentEmail(emailPayload);
+      await deliverEmail(emailPayload);
       await pool.query(
         "UPDATE appointment_requests SET email_status = 'sent' WHERE id = ?",
         [result.insertId],
