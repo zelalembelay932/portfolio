@@ -816,7 +816,8 @@ export const EDUCATION_CERTIFICATES: EducationCertificate[] = [
     title: "AI-Powered Full-Stack Application Development",
     issuer: "Evangadi Tech Academy",
     period: "Completed",
-    credentialUrl: "",
+    credentialUrl:
+      "https://drive.google.com/file/d/16e1bs_JOXTSKrEs241WJUiXuoxNv9Yb1/view?usp=sharing",
     summary:
       "Completed a six-month professional training program focused on modern full-stack application development, frontend development, backend engineering, database management, API integration, and AI-powered application development.",
     skills: [
@@ -828,7 +829,7 @@ export const EDUCATION_CERTIFICATES: EducationCertificate[] = [
       "Retrieval-Augmented Generation (RAG)",
       "Agile Project Management with Trello",
     ],
-    image: "",
+    image: "/images/Zelalem-evangadi-Certificates.jpg",
   },
 ];
 
